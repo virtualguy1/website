@@ -1,0 +1,2 @@
+# Netlify: keep the editing templates off the public site
+/templates/*  /404.html  404!
