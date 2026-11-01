@@ -36,7 +36,8 @@ Netlify can show it at any address.
 ## Common edits
 
 **Change the text on the home page.** Edit `index.html`. Each section is
-labelled (`Experience`, `Skills`).
+labelled (`INTRO`, `Experience`, `Skills`). The intro box's bottom line is the
+`<p class="status">`: the `<strong>` part shows in the accent colour.
 
 **Add a job.** In `index.html`, copy everything from `<!-- JOB START -->` to
 `<!-- JOB END -->`, paste it above the existing job, and change the text.
@@ -68,7 +69,14 @@ number of `../`, e.g. from a blog post:
 `<img src="../../assets/photo.jpg" alt="Describe the image">`.
 
 **Change colours, fonts or page width.** Edit the `SETTINGS` block at the top of
-`css/style.css`. The dark theme colours sit just below the light ones.
+`css/style.css`. Colours come from OpenCode's default theme. Dark is the
+default, and the light colours below it apply when a visitor's system is in
+light mode. In light mode, muted text, links and headings use slightly darker
+shades than OpenCode's own light theme so they stay readable.
+
+**Fonts.** IBM Plex Sans (reading text) and IBM Plex Mono (name, navigation,
+headings, dates) are stored in `assets/fonts/`, so the site makes no requests
+to other servers. Both are free under the SIL Open Font License.
 
 ## Things repeated on every page
 
