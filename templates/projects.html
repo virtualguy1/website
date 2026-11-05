@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.extra.author }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+
+{% block content %}
+    <h1>{{ section.title }}</h1>
+{% for project in section.extra.projects %}
+    <article class="entry">
+      <div class="entry-head">
+        <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+      </div>
+      {{ project.summary | markdown | safe }}
+      {%- if project.tags %}
+      <ul class="tags">
+        {%- for tag in project.tags %}
+        <li>{{ tag }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </article>
+{% endfor %}
+{%- endblock content %}

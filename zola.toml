@@ -1,0 +1,38 @@
+# Netlify replaces this with the real site address on every build
+# (see netlify.toml), and `zola serve` replaces it with localhost.
+base_url = "https://example.com"
+
+title = "Abhinav Srivastav"
+description = "Notes and posts by Abhinav Srivastav."
+author = "Abhinav Srivastav"
+default_language = "en"
+
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+# Colours code blocks at build time; nothing runs in the visitor's browser.
+# Write ```bash (or another language) at the start of a code block.
+# "class" writes the colours to giallo-light.css / giallo-dark.css, which
+# post pages load; the block background comes from css/style.css.
+[markdown.highlighting]
+style = "class"
+light_theme = "one-light"
+dark_theme = "one-dark-pro"
+
+# Values used by every page. Change a link here and every page updates.
+[extra]
+author = "Abhinav Srivastav"
+
+nav = [
+  { name = "home", url = "/" },
+  { name = "projects", url = "/projects/" },
+  { name = "blog", url = "/blog/" },
+  { name = "github", url = "https://github.com/virtualguy1" },
+]
+
+social = [
+  { name = "email", url = "mailto:abhinavrx97@gmail.com" },
+  { name = "linkedin", url = "https://www.linkedin.com/in/abhinavrx/" },
+  { name = "x", url = "https://x.com/ASrivastav97" },
+  { name = "github", url = "https://github.com/virtualguy1" },
+]

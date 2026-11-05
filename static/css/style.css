@@ -210,6 +210,18 @@ pre code {
   padding: 0;
 }
 
+/* Highlighted code blocks (colours come from giallo-*.css, made by Zola).
+   Keep the site's own panel colour instead of the theme's background. */
+pre.giallo {
+  background: var(--panel);
+}
+
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
 blockquote {
   border-left: 3px solid var(--quote);
   margin-left: 0;
@@ -536,6 +548,11 @@ footer {
 
 .post code {
   color: var(--code);
+}
+
+/* Highlighted blocks use the theme's colours instead */
+.post pre.giallo code {
+  color: inherit;
 }
 
 .back {

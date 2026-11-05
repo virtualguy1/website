@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+
+{% block content %}
+{%- set data = section.extra %}
+    <section class="prompt">
+      {{ data.intro | markdown | safe }}
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <dl class="ledger">
+        {%- for job in data.jobs %}
+        <dt class="ledger-head">{{ job.dates }}</dt>
+        <dd class="ledger-head"><h3>{{ job.title | markdown(inline=true) | safe }}</h3></dd>
+        {%- for group in job.groups %}
+
+        <dt>{{ group.label }}</dt>
+        <dd>
+          <ul>
+            {%- for point in group.points %}
+            <li>{{ point | markdown(inline=true) | safe }}</li>
+            {%- endfor %}
+          </ul>
+        </dd>
+        {%- endfor %}
+        {%- endfor %}
+      </dl>
+    </section>
+{% for list in data.lists %}
+    <section>
+      <h2>{{ list.heading }}</h2>
+
+      <dl class="ledger">
+        {%- for row in list.rows %}
+        <dt>{{ row.label }}</dt>
+        <dd>{{ row.text | markdown(inline=true) | safe }}</dd>
+        {%- endfor %}
+      </dl>
+    </section>
+{% endfor %}
+{%- endblock content %}

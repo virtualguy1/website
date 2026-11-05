@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default(value='en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.extra.author }} — blog" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+  {%- block head %}{% endblock head %}
+</head>
+<body>
+
+  {%- set path = current_path | default(value="") %}
+  <header>
+    <a class="site-name" href="/">{{ config.extra.author }}</a>
+    <nav>
+      {%- for link in config.extra.nav %}
+      <a href="{{ link.url }}"{% if path == link.url or (link.url != "/" and link.url in path) %} aria-current="page"{% endif %}>{{ link.name }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
+
+  <main>
+{% block content %}{% endblock content %}
+  </main>
+
+  <footer>
+    <nav>
+      {%- for link in config.extra.social %}
+      <a href="{{ link.url }}">{{ link.name }}</a>
+      {%- endfor %}
+    </nav>
+    <span>© {{ now() | date(format="%Y") }} {{ config.extra.author }}</span>
+  </footer>
+
+</body>
+</html>
