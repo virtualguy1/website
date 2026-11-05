@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abhinav Srivastav — Backend Engineer</title>
-  <meta name="description" content="Backend engineer building enterprise microservices with Java and Spring Boot.">
+  <title>Abhinav Srivastav — DevOps Engineer</title>
+  <meta name="description" content="Azure DevOps engineer specializing in Terraform-based IaC, CI/CD automation, and embedded DevSecOps.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -26,74 +26,131 @@
     <!-- INTRO — the box at the top, styled like OpenCode's prompt -->
     <section class="prompt">
       <p>
-        Backend developer with 2+ years of experience building enterprise-grade
-        microservices with Spring Boot. I enjoy solving hard problems and helping
-        teams modernise their systems.
+        Azure DevOps Engineer specializing in Terraform-based IaC, CI/CD
+        automation, and embedded DevSecOps. Experienced in cloud migrations,
+        Kubernetes, and cross-functional collaboration across dev, security,
+        and ops teams.
       </p>
-      <p class="status"><strong>Backend Engineer</strong> Java and Spring Boot</p>
     </section>
 
     <section>
       <h2>Experience</h2>
 
-      <!-- JOB START — copy this whole block to add another job -->
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Analyst at Deloitte</h3>
-          <span class="muted">2023 – Present</span>
-        </div>
-        <ul>
-          <li>Engineered an automated claims eligibility platform of 4 core and 5 auxiliary Spring microservices; unified synchronous REST (RestTemplate) and TLS-secured IBM MQ asynchronous messaging for resilient inter-service workflows.</li>
-          <li>Embedded IBM ODM rules engine in 2 services, externalizing 200+ eligibility rules, and cutting rule deployment time from days to hours.</li>
-          <li>Converted legacy validation flow to asynchronous pipelines using CompletableFuture, increasing multi-system eligibility throughput by 35% and reducing end-to-end processing time.</li>
-          <li>Introduced Spring Cache with targeted @Scheduled eviction, trimming downstream API calls 70% while preserving data freshness.</li>
-          <li>Designed multi-database persistence abstraction (JPA) for PostgreSQL, MS SQL Server, IBM DB2 with optimized query strategies to minimize cross-database latency.</li>
-          <li>Sustained 99.8% uptime via layered health checks, metrics, and proactive PCF log/Dynatrace monitoring for early anomaly detection.</li>
-          <li>Elevated reliability by expanding unit/integration test coverage (JUnit, Mockito), strengthening CI gates, and reducing production defects.</li>
-          <li>Built Spring Batch recovery job generating inventory for claims failing due to technical/business errors, enabling structured manual remediation.</li>
-          <li>Delivered bulk data correction endpoint ingesting Excel to reconcile discrepancies across databases, slashing manual correction effort.</li>
-          <li>Partnered with product owners and actuarial teams to convert complex adjudication policies into executable rule artifacts aligned with business intent.</li>
-        </ul>
-        <ul class="tags">
-          <li>Spring Boot</li>
-          <li>Microservices</li>
-          <li>IBM MQ</li>
-          <li>IBM ODM</li>
-          <li>JPA</li>
-          <li>PostgreSQL</li>
-          <li>MS SQL Server</li>
-          <li>PCF</li>
-          <li>Dynatrace</li>
-          <li>JUnit</li>
-          <li>Spring Batch</li>
-        </ul>
-      </article>
-      <!-- JOB END -->
+      <!-- Each row is a <dt> (label on the left) and a <dd> (content on the right). -->
+      <dl class="ledger">
 
+        <!-- JOB START — copy everything down to JOB END to add another job -->
+        <dt class="ledger-head">2023 – present</dt>
+        <dd class="ledger-head"><h3>SDE - 1 at Deloitte</h3></dd>
+
+        <dt>CI/CD</dt>
+        <dd>
+          <ul>
+            <li>Architected and implemented end-to-end CI/CD pipelines using Azure DevOps and GitHub Actions for 23 applications, reducing release cycle time by 40% and eliminating 6 hours/week of manual deployment effort.</li>
+            <li>Drove DevSecOps adoption by integrating tfsec, TruffleHog, TFLint, and Super-Linter into CI/CD pipelines, enforcing shift-left security and identifying/blocking 50+ vulnerabilities and infrastructure misconfigurations before production.</li>
+          </ul>
+        </dd>
+
+        <dt>Infrastructure</dt>
+        <dd>
+          <ul>
+            <li>Designed and managed Azure infrastructure as code using Terraform across development, staging, and production environments, standardizing provisioning for 10+ Azure resources and reducing configuration drift.</li>
+            <li>Developed reusable Terraform modules for Azure Landing Zone components, including VNets, NSGs, Key Vault, Log Analytics, and Azure Policy assignments, reducing environment onboarding time from 2 days to 2 hours.</li>
+            <li>Implemented automated Terraform infrastructure testing using Terratest, validating infrastructure configurations before deployment and reducing infrastructure-related incidents by 15%.</li>
+          </ul>
+        </dd>
+
+        <dt>Governance</dt>
+        <dd>
+          <ul>
+            <li>Configured Azure Management Group hierarchy and RBAC for the Landing Zone, implementing least-privilege access and subscription-level governance guardrails across 4 teams.</li>
+            <li>Reduced Azure cloud expenditure by 20% by leveraging OpenCost to analyze resource utilization, identify over-provisioned workloads, and drive resource right-sizing initiatives.</li>
+          </ul>
+        </dd>
+
+        <dt>OpenShift</dt>
+        <dd>
+          <ul>
+            <li>Contributed to the migration of applications to Red Hat OpenShift, creating and managing Kubernetes/OpenShift manifests for application deployments and configuring ConfigMaps and Routes for environment-specific configuration and external access.</li>
+            <li>Supported containerized application deployments on OpenShift, working with Docker images and OpenShift resources to deploy applications, troubleshoot deployment issues, and manage application lifecycle across environments.</li>
+            <li>Managed OpenShift workloads using the oc CLI, performing rollout monitoring and management, validating pod health and application logs, and troubleshooting deployment/runtime issues to improve deployment reliability.</li>
+          </ul>
+        </dd>
+
+        <dt>Collaboration</dt>
+        <dd>
+          <ul>
+            <li>Partnered with development, security, and operations teams to standardize DevOps practices, improve automation, and optimize engineering workflows, contributing to a 30% improvement in end-to-end delivery timelines.</li>
+          </ul>
+        </dd>
+        <!-- JOB END -->
+
+      </dl>
     </section>
 
     <section>
       <h2>Skills</h2>
 
-      <!-- Each skill group is one <dt> (name) followed by one <dd> (items) -->
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>Java, JavaScript, Bash, Python, ILOG JRules</dd>
+      <dl class="ledger">
+        <dt>Cloud</dt>
+        <dd>Microsoft Azure</dd>
 
-        <dt>Frameworks &amp; libraries</dt>
-        <dd>Spring, Spring Boot, Spring Batch, React.js, Node.js, Express.js, Tailwind CSS</dd>
+        <dt>Azure platform</dt>
+        <dd>Azure Landing Zone, Management Groups, RBAC, Azure Policy, VNets, NSGs, Key Vault</dd>
 
-        <dt>Databases</dt>
-        <dd>MS SQL Server, MySQL, PostgreSQL</dd>
+        <dt>IaC</dt>
+        <dd>Terraform, Terratest</dd>
 
-        <dt>Infrastructure</dt>
-        <dd>Docker, Jenkins, Pivotal Cloud Foundry, UrbanCode Deploy, Dynatrace</dd>
+        <dt>Source control</dt>
+        <dd>Git, GitHub, Azure Repos</dd>
 
-        <dt>Tools</dt>
-        <dd>Git, GitHub, Postman, IBM ODM</dd>
+        <dt>DevSecOps</dt>
+        <dd>tfsec, TruffleHog, TFLint, Super-Linter, SonarQube</dd>
 
-        <dt>Project management</dt>
-        <dd>Jira, Confluence, SharePoint</dd>
+        <dt>CI/CD</dt>
+        <dd>Azure Pipelines, GitHub Actions</dd>
+
+        <dt>Containers</dt>
+        <dd>Docker, Kubernetes, Red Hat OpenShift</dd>
+
+        <dt>Scripting</dt>
+        <dd>Bash, Python</dd>
+
+        <dt>Monitoring</dt>
+        <dd>Prometheus, Grafana, Nagios, Azure Monitor, Log Analytics</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Awards</h2>
+
+      <dl class="ledger">
+        <dt>Applause Award</dt>
+        <dd><strong>DevSecOps Transformation</strong> — recognized for driving DevSecOps adoption by integrating tfsec, TruffleHog, and TFLint into CI/CD pipelines, strengthening shift-left security practices across projects.</dd>
+
+        <dt>Applause Award</dt>
+        <dd><strong>Cloud Engineering &amp; Optimization</strong> — recognized by clients for delivering secure, scalable, and cost-optimized Azure solutions, leveraging infrastructure automation and OpenCost to improve cloud resource utilization.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+
+      <dl class="ledger">
+        <dt>Microsoft</dt>
+        <dd>AZ-900, AZ-104</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <dl class="ledger">
+        <dt>2021 – 2023</dt>
+        <dd>MCA, Thapar Institute of Engineering and Technology</dd>
+
+        <dt>2017 – 2021</dt>
+        <dd>BCA, Sikkim Manipal University</dd>
       </dl>
     </section>
 
