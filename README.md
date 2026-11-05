@@ -39,15 +39,23 @@ Netlify can show it at any address.
 labelled (`INTRO`, `Experience`, `Skills`). The intro box's bottom line is the
 `<p class="status">`: the `<strong>` part shows in the accent colour.
 
-**Add a job.** In `index.html`, copy everything from `<!-- JOB START -->` to
-`<!-- JOB END -->`, paste it above the existing job, and change the text.
-
-**Add or change a skill group.** In `index.html`, each group is a pair of lines:
+**Experience and skills layout.** Both use a two-column list
+(`<dl class="ledger">`): each row is a `<dt>` label on the left and a `<dd>`
+with the content on the right. On phones the label sits above the content.
 
 ```html
-<dt>Group name</dt>
-<dd>Item, item, item</dd>
+<dt>Label</dt>
+<dd>Content</dd>
 ```
+
+**Add a job.** In `index.html`, copy everything from `<!-- JOB START -->` to
+`<!-- JOB END -->`, paste it straight above the existing `JOB START`, and change
+the text. The first row (`class="ledger-head"`) holds the dates and job title.
+The rows after it (Architecture, Performance, …) group the bullet points, so
+rename, add or remove them to suit the job.
+
+**Add or change a skill group.** Add or edit a `<dt>`/`<dd>` pair in the Skills
+list. Keep labels short (one or two words) so they fit the left column.
 
 **Add a project.** Copy the block from `templates/project.html` into
 `projects/index.html`, inside `<main>`.

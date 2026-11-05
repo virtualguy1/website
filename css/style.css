@@ -132,8 +132,8 @@ h1 {
 }
 
 h2 {
-  font-size: 1rem;
-  margin-top: 3.5rem;
+  font-size: 1.25rem;
+  margin-top: 2.5rem;
   margin-bottom: 1.25rem;
 }
 
@@ -196,7 +196,7 @@ pre {
 
 code {
   background: var(--element);
-  padding: 0.1em 0.35em;
+  padding: 0.1em 0.2em;
 }
 
 pre {
@@ -216,13 +216,17 @@ blockquote {
   padding-left: 1rem;
 }
 
-/* Tables scroll sideways on small screens instead of breaking the layout */
+/* Fixed layout keeps the columns lined up across every table on a page;
+   long commands wrap at spaces instead of pushing the table wider */
 table {
-  display: block;
-  overflow-x: auto;
+  table-layout: fixed;
   border-collapse: collapse;
   width: 100%;
   font-size: 0.9375rem;
+}
+
+th:first-child {
+  width: 50%;
 }
 
 th,
@@ -239,7 +243,16 @@ th {
 }
 
 td code {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* No line under the last row, so drop its bottom padding too;
+   otherwise it adds to the space after the table */
+tbody tr:last-child td {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 /* ==========================================================================
@@ -261,7 +274,7 @@ header {
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding-top: 2rem;
-  padding-bottom: 4rem;
+  padding-bottom: 2.5rem;
   font-family: var(--font-mono);
   font-size: 0.9375rem;
 }
@@ -269,6 +282,7 @@ header {
 header .site-name {
   color: var(--text);
   font-weight: 600;
+  font-size: 1.25rem;
 }
 
 header nav,
@@ -302,7 +316,7 @@ footer {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding-top: 5rem;
+  padding-top: 2.5rem;
   padding-bottom: 2.5rem;
   color: var(--muted);
   font-family: var(--font-mono);
@@ -321,12 +335,17 @@ footer {
 .prompt {
   background: var(--panel);
   border-left: 3px solid var(--primary);
-  padding: 1.5rem 1.5rem 1.25rem;
-  font-size: 1.125rem;
+  padding: 1.75rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
 .prompt p {
-  max-width: 36rem;
+  max-width: 34rem;
+}
+
+.prompt p:last-child {
+  margin-bottom: 0;
 }
 
 .prompt .status {
@@ -384,30 +403,69 @@ footer {
   margin: 0;
 }
 
-/* Skills: group name on the left, items on the right */
-.skills {
+/* Ledger: a label on the left, content on the right.
+   Used for experience and skills on the home page. */
+.ledger {
   display: grid;
-  grid-template-columns: 12rem 1fr;
-  gap: 0.75rem 1.5rem;
+  grid-template-columns: var(--label-width, 9rem) 1fr;
+  gap: 1.25rem 1.5rem;
   margin: 0;
 }
 
-.skills dt {
+.ledger dt {
   color: var(--muted);
+  font-size: 0.9375rem;
+  padding-top: 0.1rem;
 }
 
-.skills dd {
+.ledger dd {
   margin: 0;
+}
+
+.ledger ul {
+  margin: 0;
+}
+
+/* The row that names a job: date on the left, title on the right */
+.ledger .ledger-head {
+  margin-bottom: 0.25rem;
+}
+
+.ledger dt.ledger-head {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding-top: 0.15rem;
+}
+
+.ledger h3 {
+  margin: 0;
+}
+
+.ledger .tags {
+  margin: 0;
+  padding-top: 0.2rem;
 }
 
 @media (max-width: 600px) {
-  .skills {
+  .ledger {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .skills dd {
-    margin-bottom: 1rem;
+  .ledger dt {
+    margin-bottom: 0.35rem;
+  }
+
+  .ledger dd {
+    margin-bottom: 1.5rem;
+  }
+
+  .ledger dt.ledger-head {
+    margin-bottom: 0.25rem;
+  }
+
+  .ledger dd.ledger-head {
+    margin-bottom: 1.75rem;
   }
 }
 
@@ -458,6 +516,22 @@ footer {
   color: var(--heading);
   margin-top: 2.5rem;
   margin-bottom: 0.75rem;
+}
+
+.post hr {
+  margin: 2rem 0;
+}
+
+.post hr + h2 {
+  margin-top: 0;
+}
+
+.post table + blockquote {
+  margin-top: 1.5rem;
+}
+
+.post blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 .post code {
