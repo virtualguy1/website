@@ -1,0 +1,562 @@
+/* ==========================================================================
+   SETTINGS — change colours, fonts and sizes here.
+   Colours come from OpenCode's default "opencode" theme.
+   ========================================================================== */
+
+:root {
+  /* Dark theme (default) */
+  --bg: #0a0a0a;
+  --panel: #141414;        /* intro box, code blocks, table headers */
+  --element: #1e1e1e;      /* inline code */
+  --border: #3c3c3c;
+  --text: #eeeeee;
+  --muted: #808080;
+  --primary: #fab283;      /* links, current page, list markers, intro bar */
+
+  /* Blog post colours (how OpenCode renders markdown) */
+  --heading: #9d7cd8;
+  --code: #7fd88f;
+  --quote: #e5c07b;
+
+  /* Fonts */
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Sizes */
+  --page-width: 42rem;
+  --gutter: 1.5rem;
+}
+
+/* Light theme (used automatically when the visitor's system is light) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --panel: #f5f5f5;
+    --element: #ebebeb;
+    --border: #d4d4d4;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2968c3;
+    --heading: #7b5bb6;
+    --code: #1e725c;
+    --quote: #d68c27;
+  }
+}
+
+/* ==========================================================================
+   FONTS (files live in assets/fonts)
+   ========================================================================== */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p,
+ul,
+ol,
+table,
+blockquote,
+pre {
+  margin: 0 0 1rem;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+li::marker {
+  color: var(--primary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+strong {
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+code {
+  background: var(--element);
+  padding: 0.1em 0.2em;
+}
+
+pre {
+  background: var(--panel);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Highlighted code blocks (colours come from giallo-*.css, made by Zola).
+   Keep the site's own panel colour instead of the theme's background. */
+pre.giallo {
+  background: var(--panel);
+}
+
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+blockquote {
+  border-left: 3px solid var(--quote);
+  margin-left: 0;
+  padding-left: 1rem;
+}
+
+/* Fixed layout keeps the columns lined up across every table on a page;
+   long commands wrap at spaces instead of pushing the table wider */
+table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+th:first-child {
+  width: 50%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--panel);
+  font-weight: 600;
+}
+
+td code {
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* No line under the last row, so drop its bottom padding too;
+   otherwise it adds to the space after the table */
+tbody tr:last-child td {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
+   LAYOUT — header, main, footer
+   ========================================================================== */
+
+header,
+main,
+footer {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+header .site-name {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+header nav,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+header nav a,
+footer nav a {
+  color: var(--muted);
+}
+
+header nav a:hover,
+footer nav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+header nav a[aria-current="page"] {
+  color: var(--primary);
+}
+
+main {
+  min-height: 60vh;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+
+.muted {
+  color: var(--muted);
+}
+
+/* Intro box on the home page, styled like OpenCode's prompt input */
+.prompt {
+  background: var(--panel);
+  border-left: 3px solid var(--primary);
+  padding: 1.75rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.prompt p {
+  max-width: 34rem;
+}
+
+.prompt p:last-child {
+  margin-bottom: 0;
+}
+
+.prompt .status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 1.5rem 0 0;
+}
+
+.prompt .status strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* A job or project: title on the left, date on the right */
+.entry {
+  margin-bottom: 3rem;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.entry-head h3 {
+  margin: 0;
+}
+
+.entry-head .muted {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* Tech stack: a quiet row of words */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.tags li {
+  margin: 0;
+}
+
+/* Ledger: a label on the left, content on the right.
+   Used for experience and skills on the home page. */
+.ledger {
+  display: grid;
+  grid-template-columns: var(--label-width, 9rem) 1fr;
+  gap: 1.25rem 1.5rem;
+  margin: 0;
+}
+
+.ledger dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding-top: 0.1rem;
+}
+
+.ledger dd {
+  margin: 0;
+}
+
+.ledger ul {
+  margin: 0;
+}
+
+/* The row that names a job: date on the left, title on the right */
+.ledger .ledger-head {
+  margin-bottom: 0.25rem;
+}
+
+.ledger dt.ledger-head {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding-top: 0.15rem;
+}
+
+.ledger h3 {
+  margin: 0;
+}
+
+.ledger .tags {
+  margin: 0;
+  padding-top: 0.2rem;
+}
+
+@media (max-width: 600px) {
+  .ledger {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ledger dt {
+    margin-bottom: 0.35rem;
+  }
+
+  .ledger dd {
+    margin-bottom: 1.5rem;
+  }
+
+  .ledger dt.ledger-head {
+    margin-bottom: 0.25rem;
+  }
+
+  .ledger dd.ledger-head {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* Blog post list */
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+
+.post-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0 0 1.75rem;
+}
+
+.post-list time {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  min-width: 6.5rem;
+  padding-top: 0.15rem;
+}
+
+.post-list div {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.post-list p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* A blog post: headings and code use OpenCode's markdown colours */
+.post h1 {
+  margin-bottom: 0.5rem;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  margin-bottom: 2.5rem;
+}
+
+.post h2 {
+  color: var(--heading);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.post hr {
+  margin: 2rem 0;
+}
+
+.post hr + h2 {
+  margin-top: 0;
+}
+
+.post table + blockquote {
+  margin-top: 1.5rem;
+}
+
+.post blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.post code {
+  color: var(--code);
+}
+
+/* Highlighted blocks use the theme's colours instead */
+.post pre.giallo code {
+  color: inherit;
+}
+
+.back {
+  margin-top: 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}

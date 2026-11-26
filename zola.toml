@@ -1,6 +1,6 @@
 # Netlify replaces this with the real site address on every build
 # (see netlify.toml), and `zola serve` replaces it with localhost.
-base_url = "https://example.com"
+base_url = "https://abhinavrx.netlify.app" 
 
 title = "Abhinav Srivastav"
 description = "Notes and posts by Abhinav Srivastav."
