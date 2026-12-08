@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Hooks — Abhinav Srivastav</title>
+  <meta name="description" content="Learn when Git hooks run, how to create a pre-commit hook, and how to share hooks with a team.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Abhinav Srivastav — blog" href="https://abhinavrx.netlify.app/atom.xml">
+  <link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
+</head>
+<body>
+  <header>
+    <a class="site-name" href="/">Abhinav Srivastav</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/projects/">projects</a>
+      <a href="/blog/" aria-current="page">blog</a>
+      <a href="https://github.com/virtualguy1">github</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <article class="post">
+      <h1>Git Hooks</h1>
+      <p class="post-meta"><time datetime="2026-12-08">2026-12-08</time></p>
+
+      <h2 id="what-are-git-hooks">What Are Git Hooks?</h2>
+<p><strong>Git hooks</strong> are scripts that Git automatically runs before or after specific Git events (such as committing, pushing, or receiving commits). They let you automate checks, enforce conventions, or trigger workflows directly within your Git lifecycle.</p>
+<hr />
+<h2 id="how-they-work">How They Work</h2>
+<ul>
+<li><strong>Location:</strong> Stored in <code>.git/hooks/</code> inside a repository (by default, Git populates this directory with <code>.sample</code> scripts).</li>
+<li><strong>Activation:</strong> Remove the <code>.sample</code> extension and make the file executable (<code>chmod +x .git/hooks/&lt;hook-name&gt;</code>).</li>
+<li><strong>Language:</strong> Can be written in any scripting language (Bash, Python, Node.js, etc.) as long as the file starts with the appropriate shebang (e.g., <code>#!/bin/sh</code> or <code>#!/usr/bin/env python3</code>).</li>
+<li><strong>Behavior:</strong> For <em>pre-</em> hooks, exiting with <code>0</code> allows the Git action to proceed, while exiting with a non-zero status code (e.g., <code>1</code>) aborts it.</li>
+</ul>
+<hr />
+<h2 id="common-types-of-hooks">Common Types of Hooks</h2>
+<h3 id="client-side-hooks-run-on-your-local-machine">Client-Side Hooks (run on your local machine)</h3>
+<table><thead><tr><th style="text-align: left">Hook</th><th style="text-align: left">When it runs</th><th style="text-align: left">Common use case</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>pre-commit</code></td><td style="text-align: left">Before a commit is created</td><td style="text-align: left">Run linters, formatters, or fast unit tests</td></tr>
+<tr><td style="text-align: left"><code>prepare-commit-msg</code></td><td style="text-align: left">Before the commit message editor opens</td><td style="text-align: left">Auto-populate branch/ticket IDs in the message</td></tr>
+<tr><td style="text-align: left"><code>commit-msg</code></td><td style="text-align: left">After the commit message is entered</td><td style="text-align: left">Validate commit message format (e.g., Conventional Commits)</td></tr>
+<tr><td style="text-align: left"><code>post-commit</code></td><td style="text-align: left">After a commit completes</td><td style="text-align: left">Send notifications or trigger local build scripts</td></tr>
+<tr><td style="text-align: left"><code>pre-push</code></td><td style="text-align: left">Before <code>git push</code> sends commits</td><td style="text-align: left">Run full test suites or security scans</td></tr>
+</tbody></table>
+<h3 id="server-side-hooks-run-on-a-remote-central-git-server">Server-Side Hooks (run on a remote/central Git server)</h3>
+<table><thead><tr><th style="text-align: left">Hook</th><th style="text-align: left">When it runs</th><th style="text-align: left">Common use case</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>pre-receive</code></td><td style="text-align: left">When a push arrives, before refs update</td><td style="text-align: left">Enforce branch policies or reject force-pushes</td></tr>
+<tr><td style="text-align: left"><code>update</code></td><td style="text-align: left">Once per branch being pushed</td><td style="text-align: left">Enforce per-branch permissions</td></tr>
+<tr><td style="text-align: left"><code>post-receive</code></td><td style="text-align: left">After a push completes</td><td style="text-align: left">Trigger CI/CD pipelines, deployments, or alerts</td></tr>
+</tbody></table>
+<hr />
+<h2 id="how-to-create-a-git-hook-step-by-step">How to Create a Git Hook (Step-by-Step)</h2>
+<p>Using a <strong><code>pre-commit</code></strong> hook as an example:</p>
+<ol>
+<li>
+<p><strong>Navigate to your repo's hooks directory:</strong></p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-2 z-d-1">cd</span><span class="z-l-4 z-d-5"> /path/to/your/repo/.git/hooks</span></span></code></pre>
+<p><em>(You'll see several <code>.sample</code> files you can use as references.)</em></p>
+</li>
+<li>
+<p><strong>Create the hook file</strong> (named after the exact hook event, with <strong>no file extension</strong>):</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">touch</span><span class="z-l-4 z-d-5"> pre-commit</span></span></code></pre></li>
+<li>
+<p><strong>Add your script</strong> with a shebang at the top:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">#!</span><span class="z-l-7 z-l-i z-d-4 z-d-i">/bin/sh</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-7 z-l-i z-d-4 z-d-i">#</span><span class="z-l-7 z-l-i z-d-4 z-d-i"> Example: run tests before allowing a commit</span></span>
+<span class="giallo-l"><span class="z-l-2 z-d-1">echo</span><span class="z-l-4 z-d-5"> &quot;</span><span class="z-l-4 z-d-5">Running pre-commit checks...</span><span class="z-l-4 z-d-5">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">if</span><span> !</span><span class="z-l-3 z-d-3"> npm</span><span class="z-l-4 z-d-5"> test</span><span>;</span><span class="z-l-8 z-d-7"> then</span></span>
+<span class="giallo-l"><span class="z-l-2 z-d-1">  echo</span><span class="z-l-4 z-d-5"> &quot;</span><span class="z-l-4 z-d-5">Tests failed. Commit aborted.</span><span class="z-l-4 z-d-5">&quot;</span></span>
+<span class="giallo-l"><span class="z-l-2 z-d-1">  exit</span><span class="z-l-6 z-d-8"> 1</span></span>
+<span class="giallo-l"><span class="z-l-8 z-d-7">fi</span></span></code></pre></li>
+<li>
+<p><strong>Make it executable</strong> (Git ignores hooks that are not executable):</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">chmod</span><span class="z-l-4 z-d-5"> +x</span><span class="z-l-4 z-d-5"> .git/hooks/pre-commit</span></span></code></pre></li>
+<li>
+<p><strong>Test it:</strong>
+Run <code>git commit</code>. Your script will execute automatically before the commit is finalized.</p>
+</li>
+</ol>
+<hr />
+<h2 id="sharing-hooks-across-a-team">Sharing Hooks Across a Team</h2>
+<p>Because <code>.git/</code> is <strong>not</strong> tracked by Git, hooks in <code>.git/hooks/</code> stay local to your machine. Teams commonly share hooks by:</p>
+<ol>
+<li><strong>Using a tracked hooks directory:</strong>
+<ul>
+<li>Put hook scripts in a tracked folder (e.g., <code>.githooks/pre-commit</code>) and make them executable (<code>chmod +x .githooks/pre-commit</code>).</li>
+<li>Configure Git to use that directory:<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">git</span><span class="z-l-4 z-d-5"> config</span><span class="z-l-4 z-d-5"> core.hooksPath</span><span class="z-l-4 z-d-5"> .githooks</span></span></code></pre></li>
+</ul>
+</li>
+<li><strong>Using a hook manager:</strong>
+<ul>
+<li><strong>Husky</strong> (Node.js / <code>npm</code>)</li>
+<li><strong>pre-commit</strong> (Python / multi-language)</li>
+<li><strong>Lefthook</strong> (Go)</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="tips">Tips</h2>
+<ul>
+<li><strong>Bypassing local hooks:</strong> In an emergency, you can skip local hooks like <code>pre-commit</code> or <code>commit-msg</code> with:<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-3 z-d-3">git</span><span class="z-l-4 z-d-5"> commit</span><span class="z-l-6 z-d-8"> -</span><span class="z-l-6 z-d-8">-no-verify</span></span></code></pre></li>
+</ul>
+
+    </article>
+
+    <p class="back"><a href="/blog/">← all posts</a></p>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="mailto:abhinavrx97@gmail.com">email</a>
+      <a href="https://www.linkedin.com/in/abhinavrx/">linkedin</a>
+      <a href="https://x.com/ASrivastav97">x</a>
+      <a href="https://github.com/virtualguy1">github</a>
+    </nav>
+    <span>© 2026 Abhinav Srivastav</span>
+  </footer>
+
+</body>
+</html>

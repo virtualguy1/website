@@ -5,8 +5,103 @@
     <link rel="self" type="application/atom+xml" href="https://abhinavrx.netlify.app/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://abhinavrx.netlify.app"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-01-01T00:00:00+00:00</updated>
+    <updated>2026-12-08T00:00:00+00:00</updated>
     <id>https://abhinavrx.netlify.app/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Git Hooks</title>
+        <published>2026-12-08T00:00:00+00:00</published>
+        <updated>2026-12-08T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Abhinav Srivastav</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://abhinavrx.netlify.app/blog/git-hooks-notes/"/>
+        <id>https://abhinavrx.netlify.app/blog/git-hooks-notes/</id>
+        
+        <content type="html" xml:base="https://abhinavrx.netlify.app/blog/git-hooks-notes/">&lt;h2 id=&quot;what-are-git-hooks&quot;&gt;What Are Git Hooks?&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Git hooks&lt;/strong&gt; are scripts that Git automatically runs before or after specific Git events (such as committing, pushing, or receiving commits). They let you automate checks, enforce conventions, or trigger workflows directly within your Git lifecycle.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;how-they-work&quot;&gt;How They Work&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Location:&lt;/strong&gt; Stored in &lt;code&gt;.git/hooks/&lt;/code&gt; inside a repository (by default, Git populates this directory with &lt;code&gt;.sample&lt;/code&gt; scripts).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Activation:&lt;/strong&gt; Remove the &lt;code&gt;.sample&lt;/code&gt; extension and make the file executable (&lt;code&gt;chmod +x .git/hooks/&amp;lt;hook-name&amp;gt;&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Language:&lt;/strong&gt; Can be written in any scripting language (Bash, Python, Node.js, etc.) as long as the file starts with the appropriate shebang (e.g., &lt;code&gt;#!/bin/sh&lt;/code&gt; or &lt;code&gt;#!/usr/bin/env python3&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Behavior:&lt;/strong&gt; For &lt;em&gt;pre-&lt;/em&gt; hooks, exiting with &lt;code&gt;0&lt;/code&gt; allows the Git action to proceed, while exiting with a non-zero status code (e.g., &lt;code&gt;1&lt;/code&gt;) aborts it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;common-types-of-hooks&quot;&gt;Common Types of Hooks&lt;/h2&gt;
+&lt;h3 id=&quot;client-side-hooks-run-on-your-local-machine&quot;&gt;Client-Side Hooks (run on your local machine)&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;Hook&lt;/th&gt;&lt;th style=&quot;text-align: left&quot;&gt;When it runs&lt;/th&gt;&lt;th style=&quot;text-align: left&quot;&gt;Common use case&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;pre-commit&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Before a commit is created&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Run linters, formatters, or fast unit tests&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;prepare-commit-msg&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Before the commit message editor opens&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Auto-populate branch/ticket IDs in the message&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;commit-msg&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;After the commit message is entered&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Validate commit message format (e.g., Conventional Commits)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;post-commit&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;After a commit completes&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Send notifications or trigger local build scripts&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;pre-push&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Before &lt;code&gt;git push&lt;/code&gt; sends commits&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Run full test suites or security scans&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;server-side-hooks-run-on-a-remote-central-git-server&quot;&gt;Server-Side Hooks (run on a remote/central Git server)&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;Hook&lt;/th&gt;&lt;th style=&quot;text-align: left&quot;&gt;When it runs&lt;/th&gt;&lt;th style=&quot;text-align: left&quot;&gt;Common use case&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;pre-receive&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;When a push arrives, before refs update&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Enforce branch policies or reject force-pushes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;update&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Once per branch being pushed&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Enforce per-branch permissions&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;&lt;code&gt;post-receive&lt;/code&gt;&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;After a push completes&lt;/td&gt;&lt;td style=&quot;text-align: left&quot;&gt;Trigger CI/CD pipelines, deployments, or alerts&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;how-to-create-a-git-hook-step-by-step&quot;&gt;How to Create a Git Hook (Step-by-Step)&lt;/h2&gt;
+&lt;p&gt;Using a &lt;strong&gt;&lt;code&gt;pre-commit&lt;/code&gt;&lt;/strong&gt; hook as an example:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Navigate to your repo&#39;s hooks directory:&lt;/strong&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-2 z-d-1&quot;&gt;cd&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; /path/to/your/repo/.git/hooks&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;em&gt;(You&#39;ll see several &lt;code&gt;.sample&lt;/code&gt; files you can use as references.)&lt;/em&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Create the hook file&lt;/strong&gt; (named after the exact hook event, with &lt;strong&gt;no file extension&lt;/strong&gt;):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-3&quot;&gt;touch&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; pre-commit&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Add your script&lt;/strong&gt; with a shebang at the top:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-7 z-l-i z-d-4 z-d-i&quot;&gt;#!&lt;/span&gt;&lt;span class=&quot;z-l-7 z-l-i z-d-4 z-d-i&quot;&gt;/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-7 z-l-i z-d-4 z-d-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-l-7 z-l-i z-d-4 z-d-i&quot;&gt; Example: run tests before allowing a commit&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-2 z-d-1&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt;Running pre-commit checks...&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-7&quot;&gt;if&lt;/span&gt;&lt;span&gt; !&lt;/span&gt;&lt;span class=&quot;z-l-3 z-d-3&quot;&gt; npm&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; test&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;span class=&quot;z-l-8 z-d-7&quot;&gt; then&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-2 z-d-1&quot;&gt;  echo&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt;Tests failed. Commit aborted.&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-2 z-d-1&quot;&gt;  exit&lt;/span&gt;&lt;span class=&quot;z-l-6 z-d-8&quot;&gt; 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-8 z-d-7&quot;&gt;fi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Make it executable&lt;/strong&gt; (Git ignores hooks that are not executable):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-3&quot;&gt;chmod&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; +x&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; .git/hooks/pre-commit&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Test it:&lt;/strong&gt;
+Run &lt;code&gt;git commit&lt;/code&gt;. Your script will execute automatically before the commit is finalized.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;sharing-hooks-across-a-team&quot;&gt;Sharing Hooks Across a Team&lt;/h2&gt;
+&lt;p&gt;Because &lt;code&gt;.git/&lt;/code&gt; is &lt;strong&gt;not&lt;/strong&gt; tracked by Git, hooks in &lt;code&gt;.git/hooks/&lt;/code&gt; stay local to your machine. Teams commonly share hooks by:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Using a tracked hooks directory:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Put hook scripts in a tracked folder (e.g., &lt;code&gt;.githooks/pre-commit&lt;/code&gt;) and make them executable (&lt;code&gt;chmod +x .githooks/pre-commit&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Configure Git to use that directory:&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-3&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; config&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; core.hooksPath&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; .githooks&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Using a hook manager:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Husky&lt;/strong&gt; (Node.js / &lt;code&gt;npm&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;pre-commit&lt;/strong&gt; (Python / multi-language)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lefthook&lt;/strong&gt; (Go)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2 id=&quot;tips&quot;&gt;Tips&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Bypassing local hooks:&lt;/strong&gt; In an emergency, you can skip local hooks like &lt;code&gt;pre-commit&lt;/code&gt; or &lt;code&gt;commit-msg&lt;/code&gt; with:&lt;pre class=&quot;giallo z-l-code z-d-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-l-3 z-d-3&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-l-4 z-d-5&quot;&gt; commit&lt;/span&gt;&lt;span class=&quot;z-l-6 z-d-8&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-l-6 z-d-8&quot;&gt;-no-verify&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>DNF (Dandified YUM) Cheat Sheet</title>
         <published>2026-01-01T00:00:00+00:00</published>
