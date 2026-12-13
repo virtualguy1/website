@@ -4,8 +4,8 @@
 {% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
 
 {% block head %}
-  <link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="/giallo-dark.css" data-theme="dark">
+  <link rel="stylesheet" href="/giallo-light.css" data-theme="light" media="not all">
 {%- endblock head %}
 
 {% block content %}

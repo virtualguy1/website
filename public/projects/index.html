@@ -8,16 +8,53 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="alternate" type="application/atom+xml" title="Abhinav Srivastav — blog" href="https://abhinavrx.netlify.app/atom.xml">
+  <script>
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.querySelectorAll("link[data-theme]").forEach(sheet => {
+        sheet.media = sheet.dataset.theme === theme ? "all" : "not all";
+      });
+    }
+
+    // Apply the saved palette before painting, including highlighted code.
+    let initialTheme = "dark";
+    try {
+      if (localStorage.getItem("theme") === "light") initialTheme = "light";
+    } catch { /* Storage can be disabled. */ }
+    setTheme(initialTheme);
+  </script>
 </head>
 <body>
   <header>
     <a class="site-name" href="/">Abhinav Srivastav</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="/">home</a>
       <a href="/projects/" aria-current="page">projects</a>
       <a href="/blog/">blog</a>
       <a href="https://github.com/virtualguy1">github</a>
+      <button class="theme-switch" type="button" hidden aria-label="Light theme">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path class="sun" d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM3 3h2v2H3zM15 3h2v2h-2zM3 15h2v2H3zM15 15h2v2h-2zM7 5h6v2h2v6h-2v2H7v-2H5V7h2z"/>
+          <path class="moon" d="M7 2h4v2H9v6h2v2h6v-2h2v4h-2v2h-2v2H5v-2H3v-2H1V6h2V4h4z"/>
+        </svg>
+      </button>
     </nav>
+    <script>
+      const toggle = document.querySelector(".theme-switch");
+      function updateToggle() {
+        const light = document.documentElement.dataset.theme === "light";
+        toggle.setAttribute("aria-pressed", light);
+        toggle.title = light ? "Switch to dark theme" : "Switch to light theme";
+      }
+      updateToggle();
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        setTheme(theme);
+        updateToggle();
+        try { localStorage.setItem("theme", theme); } catch { /* Use the current page only. */ }
+      });
+    </script>
   </header>
 
   <main>
@@ -26,7 +63,8 @@
 
     <article class="entry">
       <div class="entry-head">
-        <h3><a href="https://github.com/virtualguy1/setup">Arch Linux Automated Installer</a></h3>
+        <img src="/assets/usb.svg" alt="" width="52" height="44">
+        <h2><a href="https://github.com/virtualguy1/setup">Arch Linux Automated Installer</a></h2>
       </div>
       <p>Interactive Bash installer for Arch Linux with sane defaults: automatic UEFI/GPT partitioning for NVMe and SATA drives, CPU microcode and GPU driver detection, a PipeWire audio stack, NetworkManager, and secure password and sudoers setup. Destructive disk operations require explicit confirmation. Includes a Niri desktop install script and setup guides.</p>
 
@@ -41,7 +79,8 @@
 
     <article class="entry">
       <div class="entry-head">
-        <h3><a href="https://github.com/virtualguy1/Simple-Retrofit">SimpleRetrofit</a></h3>
+        <img src="/assets/branch.svg" alt="" width="52" height="44">
+        <h2><a href="https://github.com/virtualguy1/Simple-Retrofit">SimpleRetrofit</a></h2>
       </div>
       <p>Bash toolkit that automates the retrofit workflow: cuts a fresh branch off an updated base branch, merges in a target branch, pushes it, and opens a pull request with optional reviewers through the GitHub CLI. Usable via command-line flags or a preconfigured wrapper script.</p>
 
@@ -54,7 +93,8 @@
 
     <article class="entry">
       <div class="entry-head">
-        <h3><a href="https://github.com/virtualguy1/portal">Job Portal</a></h3>
+        <img src="/assets/window.svg" alt="" width="52" height="44">
+        <h2><a href="https://github.com/virtualguy1/portal">Job Portal</a></h2>
       </div>
       <p>Job portal web app with authentication and protected routes, job posting and editing, job applications, applicant tracking, notifications, and user profiles with personal info, education, and experience. Includes admin views for managing all jobs and users, plus Chart.js reports.</p>
 
@@ -69,7 +109,8 @@
 
     <article class="entry">
       <div class="entry-head">
-        <h3><a href="https://github.com/virtualguy1/split-the-cash-simulation">Split the Cash Simulation</a></h3>
+        <img src="/assets/network.svg" alt="" width="52" height="44">
+        <h2><a href="https://github.com/virtualguy1/split-the-cash-simulation">Split the Cash Simulation</a></h2>
       </div>
       <p>Simulation reproducing the results of the paper "Split the Cash from Cache-friendly Recommendations". Models how a caching network (CDN) and a content provider share the gains from recommending cached content, solving the recommendation problem as a boolean convex optimization and plotting each party's utility across cache sizes and discount levels.</p>
 
@@ -85,13 +126,13 @@
   </main>
 
   <footer>
-    <nav>
+    <nav aria-label="Contact">
       <a href="mailto:abhinavrx97@gmail.com">email</a>
       <a href="https://www.linkedin.com/in/abhinavrx/">linkedin</a>
       <a href="https://x.com/ASrivastav97">x</a>
       <a href="https://github.com/virtualguy1">github</a>
     </nav>
-    <span>© 2026 Abhinav Srivastav</span>
+    <span><img src="/assets/favicon.svg" alt="" width="20" height="20"> © 2026 Abhinav Srivastav</span>
   </footer>
 
 </body>

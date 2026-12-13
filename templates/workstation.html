@@ -1,0 +1,127 @@
+<div class="workstation" role="group" aria-label="Pixel art Arch Linux workstation">
+  <button hidden type="button" class="monitor" aria-label="Arch terminal" aria-pressed="false" title="Wake the terminal"></button>
+  <button hidden type="button" class="keyboard" aria-label="Tap the keys" title="Tap the keys"></button>
+  <button hidden type="button" class="coffee" aria-label="Warm up the coffee" title="Warm up the coffee"></button>
+  <button hidden type="button" class="server" aria-label="Play a deployment animation" title="Deploy"></button>
+  <span class="visually-hidden" role="status"></span>
+  <svg viewBox="0 0 168 128" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <g id="drive">
+        <path fill="#171422" d="M0 0h24v9H0z"/>
+        <path fill="#453b58" d="M1 1h22v6H1z"/>
+        <path fill="#746186" d="M1 1h22v1H1z"/>
+        <path fill="#211d30" d="M2 3h12v3H2z"/>
+        <path fill="#90799d" d="M4 3h1v3H4zm3 0h1v3H7zm3 0h1v3h-1z"/>
+        <path fill="#a58ac8" d="M16 3h2v2h-2z"/>
+        <path fill="currentColor" d="M20 3h2v2h-2z"/>
+      </g>
+      <path id="keys" d="M0 0h2v2H0zm3 0h2v2H3zm3 0h2v2H6zm3 0h2v2H9zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2zm3 0h2v2h-2z"/>
+    </defs>
+
+    <!-- Floor and power cable -->
+    <path fill="var(--floor)" d="M1 84l56-28 34 17 41-20 36 18v23l-38 19-19-9-43 22z"/>
+    <path fill="none" stroke="#514260" stroke-width="3" d="M42 81v10l18 9 18-9v-8l12-6 24 12"/>
+
+    <!-- Server rack -->
+    <g class="rack">
+      <path fill="#211c2e" d="M102 33l34-17 30 15v64l-34 17-30-15z"/>
+      <path fill="#a28db6" d="M104 33l32-16 28 14-32 16z"/>
+      <path fill="#c6add3" d="M104 33l32-16 2 1-32 16 26 13v2z"/>
+      <path fill="#443959" d="M132 47l32-16v63l-32 16z"/>
+      <path fill="#322b43" d="M136 49l26-13v56l-26 13z"/>
+      <path fill="#66567c" d="M134 48l30-15v1l-30 15z"/>
+      <path fill="#65547a" d="M119 33l18-9 2 1-18 9zm4 2 18-9 2 1-18 9zm4 2 18-9 2 1-18 9zm4 2 18-9 2 1-18 9z"/>
+      <g transform="matrix(1 .5 0 1 104 34)">
+        <path fill="#726080" d="M0 0h28v62H0z"/>
+        <path fill="#b89ae7" d="M0 0h28v1H0zM0 1h1v60H0z"/>
+        <path fill="#292338" d="M2 3h24v56H2z"/>
+        <path fill="#f6c097" d="M4 5h6v2H4z"/>
+        <path fill="#ab92cf" d="M21 5h2v2h-2z"/>
+        <use href="#drive" x="2" y="9"/>
+        <use href="#drive" x="2" y="19"/>
+        <use href="#drive" x="2" y="29"/>
+        <use href="#drive" x="2" y="39"/>
+        <use href="#drive" x="2" y="49"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 141 81)" fill="#1f1b2d">
+        <path d="M0 0h16v2H0zm0 4h16v2H0zm0 4h16v2H0zm0 4h16v2H0z"/>
+      </g>
+    </g>
+
+    <!-- A sleeping visitor -->
+    <g class="cat">
+      <path fill="#392b45" d="M115 28h4v-9h3v2h4v-2h3v3h3v-3h13v2h4v3h3v7h-4v2h-18v-1h-12v-2h-3z"/>
+      <path fill="#eb9666" d="M121 22h2v1h4v-2h1v5h3v-2h3v-3h10v2h3v2h3v5h-7v-2h-9v2h-13z"/>
+      <path fill="#ffcb93" d="M121 25h7v4h-7zm12-1h4v-3h2v3h4v2h-10z"/>
+      <path fill="#5c3650" d="M121 26h2v1h-2zm5 0h2v1h-2z"/>
+      <path fill="#ffdcac" d="M130 29h11v2h-11z"/>
+    </g>
+
+    <!-- Desk frame, edge and wood grain -->
+    <path fill="#302639" d="M9 63l7 3v25l-4 2-5-3V62zm34-21h7v36l-4 2-4-2zm33 50h8v29l-4 2-5-3zm37-19h7v29l-4 2-4-2z"/>
+    <path fill="#806078" d="M8 65l4 2v24l-4-2zm35-8h3v21l-3-2zm33 41 4 2v21l-4-2zm37-20h3v24l-3-2z"/>
+    <path fill="#422b43" d="M2 58l48-24 78 39v7l-48 24L2 65z"/>
+    <path fill="#a85f57" d="M4 58l76 38v6L4 64z"/>
+    <path fill="#74404c" d="M80 96l46-23v6l-46 23z"/>
+    <path fill="#d38b73" d="M4 58l46-23 76 38-46 23z"/>
+    <path fill="#fab283" d="M4 58l46-23 3 1-46 23 73 36v3L4 60z"/>
+    <path fill="#b67267" d="M41 43l16-8 58 29-16 8zM12 58l10-5 2 1-10 5zm57 32 25-12 2 1-25 12zm30-11 14-7 2 1-14 7z"/>
+    <path fill="#744650" d="M15 60l20-10 58 29-20 10z"/>
+
+    <!-- Monitor stand and bevel -->
+    <path fill="#473449" d="M43 61l14-7 23 11v3l-14 7-23-11z"/>
+    <path fill="#91768e" d="M43 61l14-7 23 11-14 7z"/>
+    <path fill="#574662" d="M55 53l12 6v9l-12-6z"/>
+    <path fill="#382b48" d="M67 58l6-3v10l-6 3z"/>
+    <g class="display">
+      <path fill="#211c2c" d="M30 10l10-5 62 31v38l-10 5-62-31z"/>
+      <path fill="#ba9fc5" d="M32 10l8-4 60 30-8 4z"/>
+      <path fill="#efd1ca" d="M32 10l8-4 2 1-8 4 58 29v1z"/>
+      <path fill="#655275" d="M92 40l8-4v37l-8 4z"/>
+      <path fill="#392e47" d="M95 45l3-2v8l-3 2zm0 11 3-2v8l-3 2z"/>
+      <g transform="matrix(1 .5 0 1 32 11)">
+        <path fill="#897491" d="M0 0h60v36H0z"/>
+        <path fill="#c4a7bc" d="M0 0h60v1H1v34H0z"/>
+        <path fill="#221d2b" d="M2 2h56v30H2z"/>
+        <path fill="#fab283" d="M54 33h3v1h-3z"/>
+        <path fill="#372d48" d="M4 4h52v26H4z"/>
+        <g class="idle">
+          <path fill="#b89ae7" d="M30 6l-3 7 2 3-3-2-6 13 7-4v-2l3-3 3 3v2l7 4-4-8-3-1 2-1z"/>
+        </g>
+        <g class="terminal">
+          <path fill="#211c33" d="M4 4h52v26H4z"/>
+          <path fill="#c7a4ff" d="M17 7l-3 7 2 3-3-2-5 11 6-3v-2l3-3 3 3v2l6 3-4-8-3-1 2-1z"/>
+          <path fill="#ffc091" d="M29 9h19v2H29zm0 14h4v2h-4z"/>
+          <path fill="#a78aca" d="M29 14h8v2h-8zm0 4h12v2H29z"/>
+          <path fill="#efdbfd" d="M39 14h12v2H39zm4 4h5v2h-5z"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Keycaps, mouse and coffee -->
+    <g class="keycaps">
+      <path fill="#37283f" d="M19 60l14-7 38 19v3l-14 7-38-19z"/>
+      <g transform="matrix(1 .5 -1 .5 33 54)">
+        <path fill="#66526d" d="M0 0h36v12H0z"/>
+        <g fill="#ddbed0">
+          <use href="#keys" x="1" y="1"/>
+          <use href="#keys" x="1" y="4"/>
+          <use href="#keys" x="1" y="7"/>
+          <path d="M1 10h6v2H1zm9 0h16v2H10zm19 0h6v2h-6z"/>
+        </g>
+        <path fill="#ffad77" d="M1 1h3v2H1zm30 6h5v2h-5z"/>
+      </g>
+    </g>
+    <path fill="#392a40" d="M70 78l8-4 7 3v4l-8 4-7-3z"/>
+    <path fill="#dbb8c1" d="M70 78l8-4 7 3-8 4z"/>
+    <path fill="#714854" d="M85 72l11-5 11 5-11 6z"/>
+    <g class="mug">
+      <path fill="#f5a776" d="M100 59h7v2h2v6h-2v2h-7v-3h6v-4h-6z"/>
+      <path fill="#cf704e" d="M89 59h14v12l-4 3h-6l-4-3z"/>
+      <path fill="#ffbc83" d="M89 59h8v14h-4l-4-2z"/>
+      <path fill="#ffe0b7" d="M89 58h3v-2h8v2h3v4h-3v1h-8v-1h-3z"/>
+      <path fill="#623740" d="M92 58h8v3h-8z"/>
+    </g>
+    <path class="steam" fill="var(--primary)" d="M92 53v-5h2v-4h-2v-4h2v4h2v5h-2v4zm6-3v-5h2v-5h2v6h-2v4z"/>
+  </svg>
+</div>

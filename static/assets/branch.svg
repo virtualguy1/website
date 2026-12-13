@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 44" shape-rendering="crispEdges">
+  <defs>
+    <g id="node">
+      <path fill="#463455" d="M0 4l8-4 8 4v7l-8 4-8-4z"/>
+      <path fill="currentColor" d="M0 4l8-4 8 4-8 4z"/>
+      <path fill="currentColor" opacity=".55" d="M0 4l8 4v6l-8-4z"/>
+    </g>
+  </defs>
+  <path fill="none" stroke="#665076" stroke-width="4" d="M8 30l34-17M24 22V9l-8-4"/>
+  <path fill="none" stroke="#c8a2ed" stroke-width="2" d="M8 28l34-17M24 20V7l-8-4"/>
+  <use href="#node" x="5" y="0" color="#fab283"/>
+  <use href="#node" x="35" y="5" color="#c3a4e1"/>
+  <use href="#node" x="16" y="15" color="#c3a4e1"/>
+  <use href="#node" x="0" y="24" color="#c3a4e1"/>
+</svg>

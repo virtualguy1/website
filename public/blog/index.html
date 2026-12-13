@@ -8,16 +8,53 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="alternate" type="application/atom+xml" title="Abhinav Srivastav — blog" href="https://abhinavrx.netlify.app/atom.xml">
+  <script>
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.querySelectorAll("link[data-theme]").forEach(sheet => {
+        sheet.media = sheet.dataset.theme === theme ? "all" : "not all";
+      });
+    }
+
+    // Apply the saved palette before painting, including highlighted code.
+    let initialTheme = "dark";
+    try {
+      if (localStorage.getItem("theme") === "light") initialTheme = "light";
+    } catch { /* Storage can be disabled. */ }
+    setTheme(initialTheme);
+  </script>
 </head>
 <body>
   <header>
     <a class="site-name" href="/">Abhinav Srivastav</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="/">home</a>
       <a href="/projects/">projects</a>
       <a href="/blog/" aria-current="page">blog</a>
       <a href="https://github.com/virtualguy1">github</a>
+      <button class="theme-switch" type="button" hidden aria-label="Light theme">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path class="sun" d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM3 3h2v2H3zM15 3h2v2h-2zM3 15h2v2H3zM15 15h2v2h-2zM7 5h6v2h2v6h-2v2H7v-2H5V7h2z"/>
+          <path class="moon" d="M7 2h4v2H9v6h2v2h6v-2h2v4h-2v2h-2v2H5v-2H3v-2H1V6h2V4h4z"/>
+        </svg>
+      </button>
     </nav>
+    <script>
+      const toggle = document.querySelector(".theme-switch");
+      function updateToggle() {
+        const light = document.documentElement.dataset.theme === "light";
+        toggle.setAttribute("aria-pressed", light);
+        toggle.title = light ? "Switch to dark theme" : "Switch to light theme";
+      }
+      updateToggle();
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        setTheme(theme);
+        updateToggle();
+        try { localStorage.setItem("theme", theme); } catch { /* Use the current page only. */ }
+      });
+    </script>
   </header>
 
   <main>
@@ -54,13 +91,13 @@
   </main>
 
   <footer>
-    <nav>
+    <nav aria-label="Contact">
       <a href="mailto:abhinavrx97@gmail.com">email</a>
       <a href="https://www.linkedin.com/in/abhinavrx/">linkedin</a>
       <a href="https://x.com/ASrivastav97">x</a>
       <a href="https://github.com/virtualguy1">github</a>
     </nav>
-    <span>© 2026 Abhinav Srivastav</span>
+    <span><img src="/assets/favicon.svg" alt="" width="20" height="20"> © 2026 Abhinav Srivastav</span>
   </footer>
 
 </body>

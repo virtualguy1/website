@@ -8,7 +8,8 @@
 {% for project in section.extra.projects %}
     <article class="entry">
       <div class="entry-head">
-        <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+        {% if project.icon %}<img src="/assets/{{ project.icon }}.svg" alt="" width="52" height="44">{% endif %}
+        <h2>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h2>
       </div>
       {{ project.summary | markdown | safe }}
       {%- if project.tags %}

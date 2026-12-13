@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 44" shape-rendering="crispEdges">
+  <defs>
+    <g id="host">
+      <path fill="#413253" d="M0 4l8-4 8 4v10l-8 4-8-4z"/>
+      <path fill="#a889c8" d="M0 4l8-4 8 4-8 4z"/>
+      <path fill="#745888" d="M0 4l8 4v9l-8-4z"/>
+      <path fill="#fab283" d="M10 10l4-2v2l-4 2z"/>
+    </g>
+  </defs>
+  <path fill="none" stroke="#9679b2" stroke-width="2" d="M8 24l18-10 18 10-18 10zM26 14v20"/>
+  <use href="#host" x="18"/>
+  <use href="#host" y="13"/>
+  <use href="#host" x="36" y="13"/>
+  <use href="#host" x="18" y="26"/>
+</svg>

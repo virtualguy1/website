@@ -3,10 +3,19 @@
 {% block title %}{{ section.title }}{% endblock title %}
 {% block description %}{{ section.description }}{% endblock description %}
 
+{% block head %}
+  <link rel="stylesheet" href="/css/workstation.css">
+  <script src="/js/workstation.js" defer></script>
+{% endblock head %}
+
 {% block content %}
 {%- set data = section.extra %}
-    <section class="prompt">
-      {{ data.intro | markdown | safe }}
+    <section class="intro">
+      <h1 class="visually-hidden">{{ section.title }}</h1>
+      <div class="prompt">
+        {{ data.intro | markdown | safe }}
+      </div>
+      {% include "workstation.html" %}
     </section>
 
     <section>

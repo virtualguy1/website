@@ -1,0 +1,142 @@
+.intro {
+  position: relative;
+}
+
+.workstation {
+  --floor: #09090d;
+  position: relative;
+  width: min(12rem, 100%);
+  margin: 1.5rem auto -0.75rem;
+  isolation: isolate;
+}
+
+:root[data-theme="light"] .workstation {
+  --floor: #e4dcdf;
+}
+
+/* Keep the full reading measure, even when the artwork moves to the side. */
+@media (min-width: 72rem) {
+  .workstation {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 2rem);
+    transform: translateY(-50%);
+    width: clamp(13rem, 18vw, 16rem);
+    margin: 0;
+  }
+}
+
+.workstation svg {
+  display: block;
+  width: 100%;
+}
+
+/* Hit areas follow the illustration's 168 x 128 coordinate system. */
+.workstation button {
+  position: absolute;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.monitor {
+  inset: 4% 40% 39% 18%;
+  clip-path: polygon(0 6%, 14% 0, 100% 42%, 100% 100%, 0 58%);
+}
+
+.keyboard {
+  inset: 42% 58% 35% 10%;
+  clip-path: polygon(0 0, 33% 0, 100% 52%, 100% 100%, 65% 100%, 0 47%);
+}
+
+.coffee {
+  inset: 40% 33% 38% 49%;
+}
+
+.server {
+  inset: 12% 1% 13% 62%;
+  clip-path: polygon(0 18%, 50% 0, 100% 16%, 100% 83%, 48% 100%, 0 84%, 0 63%, 12% 63%, 12% 39%, 0 39%);
+}
+
+.workstation button:focus-visible {
+  outline-offset: -2px;
+  clip-path: none;
+}
+
+.rack {
+  color: #fab283;
+}
+
+.monitor:is(:hover, :focus-visible) ~ svg .display,
+.keyboard:is(:hover, :focus-visible) ~ svg .keycaps,
+.coffee:is(:hover, :focus-visible) ~ svg .mug,
+.server:is(:hover, :focus-visible) ~ svg .rack {
+  filter: brightness(1.22) drop-shadow(0 0 2px var(--primary));
+}
+
+.terminal, .steam, .cat,
+.monitor[aria-pressed="true"] ~ svg .idle {
+  visibility: hidden;
+}
+
+.monitor[aria-pressed="true"] ~ svg .terminal,
+.deployed .cat,
+.warming .steam {
+  visibility: visible;
+}
+
+.deploying .rack use {
+  color: #f9e2ff;
+}
+
+.deployed .rack use {
+  color: #94edbd;
+}
+
+.typing .keycaps {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deploying .rack use {
+    animation: deploy 0.55s steps(2) infinite;
+  }
+
+  .deploying .rack use:nth-of-type(2) { animation-delay: 0.1s; }
+  .deploying .rack use:nth-of-type(3) { animation-delay: 0.2s; }
+  .deploying .rack use:nth-of-type(4) { animation-delay: 0.3s; }
+  .deploying .rack use:nth-of-type(5) { animation-delay: 0.4s; }
+
+  .deployed .cat {
+    animation: settle 0.5s steps(5);
+  }
+
+  .warming .steam {
+    animation: steam 1.2s steps(6) forwards;
+  }
+
+  .typing .keycaps {
+    animation: type 0.2s steps(2) 2;
+  }
+}
+
+@keyframes deploy {
+  50% { color: #94edbd; filter: brightness(1.6); }
+}
+
+@keyframes settle {
+  from { transform: translate(6px, -6px); opacity: 0; }
+  60% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes steam {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-12px); opacity: 0; }
+}
+
+@keyframes type {
+  50% { transform: translateY(0); filter: brightness(1.35); }
+}

@@ -2,7 +2,8 @@
 
 Built with [Zola](https://www.getzola.org/), a single-program static site
 generator. Zola turns the Markdown and templates in this folder into plain
-HTML and CSS. The published site has no JavaScript.
+HTML and CSS. A small amount of JavaScript handles the theme switch and
+the interactive illustration. All content is readable without JavaScript.
 
 ```
 zola.toml                     Site settings: name, nav links, social links
@@ -13,15 +14,18 @@ content/blog/<post-name>.md   One file per post
 templates/                    Page layouts (HTML with {{ }} placeholders)
   base.html                   Header and footer, shared by every page
   index.html                  Home page
+  workstation.html            Isometric desktop and its controls
   projects.html               Projects page
   blog.html                   List of blog posts
   post.html                   One blog post
   404.html                    "Page not found"
 static/                       Copied to the site as-is
-  css/style.css               The only stylesheet
+  css/style.css               Shared layout and themes
+  css/workstation.css         Home page illustration and motion
+  js/workstation.js           Home page interactions
   assets/                     Favicon, fonts, images, résumé PDF, etc.
 netlify.toml                  Netlify build settings
-public/                       The built site (made by Zola, not in git)
+public/                       The built site (made by Zola)
 ```
 
 ## Preview locally
@@ -37,8 +41,7 @@ zola build      # write the finished site to public/
 zola check      # build and also check that links work
 ```
 
-`zola serve` adds a small live-reload script while you preview. It is never
-included in `zola build`, so the published site stays JavaScript-free.
+`zola serve` adds a live-reload script only while you preview.
 
 Opening the files in `public/` by double-clicking does not work, because the
 links start with `/`. Use `zola serve` instead.
@@ -97,14 +100,14 @@ a whole `[[extra.lists]]` block and change the heading.
 
 **Add a project.** In `content/projects/_index.md`, copy a whole
 `[[extra.projects]]` block. Leave out `url` if there is no link yet.
+The optional `icon` field names an SVG in `static/assets/` without its extension.
 
 **Nav, social links and your name.** Edit `[extra]` in `zola.toml`. Every
 page updates. The footer year updates by itself on each build.
 
-**Change colours, fonts or page width.** Edit the `SETTINGS` block at the top
-of `static/css/style.css`. Colours come from OpenCode's default theme. Dark is
-the default, and the light colours below it apply when a visitor's system is
-in light mode.
+**Change colours, fonts or page width.** Edit the variables at the top
+of `static/css/style.css`. The site starts in dark mode. The header switch
+saves a visitor's selection in local storage when available.
 
 **Change the page layout.** Edit the files in `templates/`. The header and
 footer live only in `templates/base.html`.
